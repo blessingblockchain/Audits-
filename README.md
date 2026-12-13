@@ -71,8 +71,14 @@ Reports filed via [HackenProof](https://hackenproof.com/) and other bug bounty p
 |TOS Network|Weak controller key accepted on the legacy agent-account spend path — anyone can drain the account with a keyless Ed25519 forgery (R = identity, S = 0)|Critical|[writeup](Bug-Bounties/tos-network/tos-weak-key-agent-account-drain.md)|
 |TOS Network|Streaming state importer allocates attacker-controlled scratch before validating the cell — one overlay peer OOMs any syncing node and pins it in a 1 Hz retry loop|Critical|[writeup](Bug-Bounties/tos-network/tos-streaming-state-import-ram-bypass.md)|
 |Trezor — Monero firmware (Web2)|Monero confirm screen shows the recipient and amount, but the signed one-time destination is built with the sender's view key via a `change_dts` amount-0 alias — the output is unspendable and the sent XMR is burned|Medium|[writeup](Bug-Bounties/trezor-monero/monero-change-dts-alias-confirm-screen.md)|
+|Fireblocks MPC (mpc-lib)|Non-atomic partial commit in `store_presigning_data` resurrects a consumed presigning slot — one abort and two ordinary signatures recover the full ECDSA private key on all three curves and on protocol v13|Critical|[F-24 writeup](Bug-Bounties/fireblocks-mpc-lib/F-24-ecdsa-presigning-slot-resurrection.md)|
+|Fireblocks MPC (mpc-lib)|`decommit_r` → `broadcast_r` re-entry after the honest server reveals its nonces — a 0-abort, single-transaction ROS forgery on any derived Ed25519 address (n ≥ 3)|Critical|[F-19 writeup](Bug-Bounties/fireblocks-mpc-lib/F-19-eddsa-decommit-broadcast-reentry-ros.md)|
+|Fireblocks MPC (mpc-lib)|Damgård–Fujisaki parameter ZKP soundness collapses from 2^128 to 2^17 at BAM's deployed 40-bit challenge — a forged parameter proof costs seconds and breaks commitment hiding|High|[F-01 writeup](Bug-Bounties/fireblocks-mpc-lib/F-01-damgard-fujisaki-zkp-soundness.md)|
+|Fireblocks MPC (mpc-lib)|`broadcast_si` can be replayed on one txid and re-persists the spent ephemeral nonce — two signatures recover an honest server's Ed25519 share with 0 aborts|Medium|[F-16 writeup](Bug-Bounties/fireblocks-mpc-lib/F-16-eddsa-broadcast-si-nonce-reuse.md)|
 
 The three Bitcoin ABC reports were acknowledged by the Bitcoin ABC security team, and bounties were paid. The two TOS Network reports were acknowledged by the TOS Network team. The Trezor/Monero report is a Web2 bounty (hardware-wallet firmware / signing).
+
+The four Fireblocks `mpc-lib` reports were filed through the Fireblocks Bugcrowd program against commit `00ae08b7`; F-19 was triaged as a valid bug and closed as a duplicate, and F-16 was triaged Medium. F-01 and F-24 remain under submission. Every report ships with a self-contained PoC built against the unmodified library.
 
 
 ## Private Security reveiws 
