@@ -17,6 +17,7 @@ I am a smart contract auditor with experience across major web3 security platfor
 - Golang
 - C++
 - Move
+- ZK
 
 ## Expertise 
 I've audited projects in the following categories:
